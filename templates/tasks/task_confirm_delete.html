@@ -1,0 +1,18 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="card border-danger shadow-sm">
+    <div class="card-header bg-danger text-white py-3">
+        <h4 class="mb-0">Подтверждение удаления</h4>
+    </div>
+    <div class="card-body">
+        <p class="fs-5">Вы действительно хотите удалить задачу <strong>"{{ task.title }}"</strong>?</p>
+        <p class="text-muted small">Внимание: это действие нельзя отменить.</p>
+        <form method="post" class="mt-4">
+            {% csrf_token %}
+            <a href="{% url 'task_list' %}" class="btn btn-secondary btn-sm me-2">Отмена</a>
+            <button type="submit" class="btn btn-danger btn-sm">Да, удалить</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

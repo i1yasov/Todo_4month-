@@ -1,0 +1,36 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h4 class="mb-0 text-secondary">{{ title }}</h4>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="title" class="form-label fw-bold">Название задачи *</label>
+                <input type="text" name="title" id="title" class="form-control" value="{{ task.title }}" required placeholder="Что нужно сделать?">
+            </div>
+            
+            <div class="mb-3">
+                <label for="description" class="form-label fw-bold">Описание (необязательно)</label>
+                <textarea name="description" id="description" class="form-control" rows="4" placeholder="Добавьте детали к задаче...">{{ task.description }}</textarea>
+            </div>
+            
+            {% if task %}
+            <div class="mb-3 form-check">
+                <input type="checkbox" name="completed" id="completed" class="form-check-input" {% if task.completed %}checked{% endif %}>
+                <label class="form-check-label" for="completed">Отметить как выполненную</label>
+            </div>
+            {% endif %}
+            
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{% url 'task_list' %}" class="btn btn-secondary btn-sm">Отмена</a>
+                <button type="submit" class="btn btn-success btn-sm">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

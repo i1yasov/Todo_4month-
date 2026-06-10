@@ -1,0 +1,28 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>{{ task.title }}</h2>
+            {% if task.completed %}
+                <span class="badge bg-success">Выполнено</span>
+            {% else %}
+                <span class="badge bg-warning text-dark">В процессе</span>
+            {% endif %}
+        </div>
+        <hr>
+        <p class="card-text text-secondary" style="white-space: pre-wrap;">{{ task.description|default:"Описание к этой задаче отсутствует." }}</p>
+        <hr>
+        <p class="small text-muted">Дата создания: {{ task.created_at }}</p>
+        
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{% url 'task_list' %}" class="btn btn-secondary btn-sm">Назад к списку</a>
+            <div>
+                <a href="{% url 'task_edit' task.pk %}" class="btn btn-primary btn-sm me-2">Редактировать</a>
+                <a href="{% url 'task_delete' task.pk %}" class="btn btn-danger btn-sm">Удалить</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
